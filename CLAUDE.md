@@ -26,7 +26,8 @@ There are no linters. Testing happens in two places:
 
 - `test/smoke.sh IMAGE [DOCKER_RUN_OPTION...]` starts a container with a
   fresh volume and checks that anonymous writes are refused (also on the
-  dataset URL itself), the union default graph, the requests dracor-api sends
+  dataset URL itself), that federated queries (`SERVICE`) are refused, the
+  union default graph, the requests dracor-api sends
   (graph store PUT/DELETE, the corpus-drop update), and that data survives a
   restart. It removes its container and volume again. Extend it when changing
   `shiro.ini`, `config/` or the entrypoint.

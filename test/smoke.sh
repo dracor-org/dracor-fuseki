@@ -122,6 +122,16 @@ check "PUT /dracor/data needs auth" 401 \
 check "POST /dracor/upload needs auth" 401 \
   -X POST "$BASE/upload" -F 'file=@/dev/null;filename=x.ttl'
 check "GET /$/datasets needs auth" 401 "${BASE%/dracor}/\$/datasets"
+# SERVICE would make the server send requests to any URL; the container's own
+# endpoint answers it, so 200 means SERVICE is enabled
+for endpoint in sparql query ; do
+  check "SERVICE via /dracor/$endpoint is refused" '4..' \
+    "$BASE/$endpoint" --data-urlencode \
+    'query=SELECT * { SERVICE <http://localhost:3030/dracor/sparql> { BIND(1 AS ?x) } }'
+done
+check "SERVICE via POST /dracor is refused" '4..' \
+  -X POST "$BASE" --data-urlencode \
+  'query=SELECT * { SERVICE <http://localhost:3030/dracor/sparql> { BIND(1 AS ?x) } }'
 check_value "no anonymous writes went through" 0 "$(select_value "$COUNT_ALL")"
 
 echo "# Writes as dracor-api does them"
