@@ -172,7 +172,10 @@ The dataset configurations in `/fuseki/configuration` that come with the image
 (`dracor.ttl`) are replaced on every start; other datasets added there are
 kept. Do not expose SPARQL Update or the read-write graph store on the dataset
 URL itself (as Fuseki's templates for new datasets do), as `shiro.ini` only
-protects the `update`, `data` and `upload` endpoints.
+protects the `update`, `data` and `upload` endpoints. Disable federated
+queries in each dataset as `dracor.ttl` does (`arq:httpServiceAllowed` in the
+`ja:context` of the dataset, which Jena ignores on the `fuseki:Service`):
+otherwise anybody who can send queries can make the server request any URL.
 
 ### Additional JARs on Fuseki classpath
 
