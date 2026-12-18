@@ -9,7 +9,7 @@
 # Federated queries (SERVICE) are disabled in the context of the dataset, so
 # for all endpoints: anybody can send queries, and SERVICE would let them make
 # the server send HTTP requests to any address, also in the internal network.
-# Jena 6.2 ignores this setting on the fuseki:Service.
+# Jena ignores this setting on the fuseki:Service (checked with 6.2).
 
 PREFIX :       <#>
 PREFIX fuseki: <http://jena.apache.org/fuseki#>

@@ -140,7 +140,7 @@ volume `fuseki-data` as recommended above, do:
 
 ### Upgrading from 1.x
 
-Version 2 of this image updates Fuseki from 4.8 to 6.2, creates `/dracor` as
+Version 2 of this image updates Fuseki from 4.8 to 6.4, creates `/dracor` as
 TDB2 with a union default graph, runs as an unprivileged user and requires the
 `admin` user for all writes. It needs a new, empty `/fuseki` volume, into which
 the data has to be loaded again. A 1.x volume cannot be reused:
